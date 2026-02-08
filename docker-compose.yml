@@ -1,0 +1,13 @@
+services:
+  test-api:
+    build:
+      context: ./test_api
+      dockerfile: Dockerfile
+    container_name: content-manager-api
+    ports:
+      - ${TEST_API_PORT}:${TEST_API_PORT}
+    environment:
+      - ENVIRONMENT=production
+      - PYTHONUNBUFFERED=1
+      - TEST_API_PORT=${TEST_API_PORT}
+    restart: unless-stopped
